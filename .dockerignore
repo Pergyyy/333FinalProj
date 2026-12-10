@@ -1,0 +1,11 @@
+.git
+.github
+Tests
+htmlcov
+.coverage
+coverage.xml
+__pycache__
+*.pyc
+.venv
+venv
+*.md

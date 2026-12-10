@@ -1,0 +1,66 @@
+# CI: on every push and pull request, test the code (with coverage) and build the Docker image.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Unit + integration tests (coverage >= 75%)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run all tests with branch coverage
+        run: coverage run -m unittest discover -s Tests -v
+
+      - name: Enforce 75% coverage
+        # fail_under = 75 in .coveragerc makes this step (and the build) fail below 75%.
+        run: coverage report
+
+      - name: Coverage summary and reports
+        if: always()
+        run: |
+          coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY" || true
+          coverage xml || true
+          coverage html || true
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            coverage.xml
+            htmlcov/
+
+  docker-build:
+    name: Build Docker image
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build --build-arg APP_VERSION=${GITHUB_SHA::7} -t wordguess:ci .
+
+      - name: Check the container starts and is healthy
+        run: |
+          docker run -d --name wordguess -p 10000:10000 wordguess:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:10000/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs wordguess
+          exit 1
