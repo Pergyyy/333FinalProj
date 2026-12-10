@@ -50,7 +50,7 @@ class Board:
         return self.max_guesses - len(self.rows)
 
     def is_full(self):
-        return len(self.rows) >= self.max_guesses
+        return len(self.rows) > self.max_guesses
 
     def is_empty(self):
         return len(self.rows) == 0
