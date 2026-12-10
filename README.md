@@ -75,3 +75,8 @@ coverage html                                 # detailed report in htmlcov/index
 
 Rollback: every image is tagged with its commit SHA, so an older version can be redeployed from
 Render (or by re-running an older Deploy run).
+
+## Live app
+
+**https://three33finalproj-latest.onrender.com** (free hosting: the first load may take ~1 minute to wake up)
+
