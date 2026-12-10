@@ -93,7 +93,7 @@ INDEX_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WordGuess V2 Update</title>
+<title>WordGuess V2 Updates</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; text-align: center; }
   .row { display: flex; gap: 6px; justify-content: center; margin: 6px 0; }
