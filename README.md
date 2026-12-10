@@ -1,9 +1,6 @@
 # WordGuess
-
-<!-- Status badges: replace OWNER/REPO with your GitHub username/repo name, then uncomment.
-![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
-![Deploy](https://github.com/OWNER/REPO/actions/workflows/deploy.yml/badge.svg)
--->
+![CI](https://github.com/Pergyyy/333FinalProj/actions/workflows/ci.yml/badge.svg)
+![Deploy](https://github.com/Pergyyy/333FinalProj/actions/workflows/deploy.yml/badge.svg)
 
 A Wordle-style word game in Python. You get six tries to guess
 a five-letter word; each guess shows which letters are in the right spot (green), in the word but
@@ -51,7 +48,7 @@ coverage html                                 # detailed report in htmlcov/index
 ```
 
 - **Unit tests** (`Tests/test_wordguess.py`): each class tested on its own for statement, branch,
-  condition and boundary coverage. Docstrings name the coverage each test targets.
+  condition and boundary coverage.
 - **Integration tests** (`Tests/test_integration.py`): 16 tests. `TestIntegration` plays complete
   games with real `Player`, `WordList`, `Board` and `Game` objects; `TestWebIntegration` plays
   complete games through the Flask API with Flask's test client.
